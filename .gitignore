@@ -1,0 +1,23 @@
+# Dependencies
+__pycache__/
+*.pyc
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+
+# OCR output (don't commit extracted text)
+output/
+chapters/
+*_backup/
+_progress.json
+ocr_fixes_log.json
+chapter_map.json
+chapter_map_report.txt
+page_*.txt
+combined.txt
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,121 @@
+{
+  "name": "Chinese Marxist Text OCR Correction Dictionary",
+  "description": "Domain-specific corrections for Chinese Marxist philosophy and political economy texts. Based on OCR errors observed in Capital Vol. 2-3, German Ideology, Western Marxism, etc.",
+  "version": "1.0",
+  "base_dictionary": "general-chinese.json",
+
+  "char_fixes": {
+    "思格斯": "恩格斯",
+    "马克恩": "马克思",
+    "馬克思": "马克思",
+    "思克斯": "恩格斯",
+
+    "次本家": "资本家",
+    "次本": "资本",
+    "卖本": "资本",
+    "姿本": "资本",
+    "货本": "资本",
+
+    "货布": "货币",
+
+    "剩余价傻": "剩余价值",
+    "价傻": "价值",
+    "价傻量": "价值量",
+    "价傻形式": "价值形式",
+
+    "利酒率": "利润率",
+    "利酒": "利润",
+
+    "地相": "地租",
+    "级差地相": "级差地租",
+
+    "再生广": "再生产",
+    "生广": "生产",
+
+    "流迥": "流通",
+    "迥转": "周转",
+
+    "不变责本": "不变资本",
+    "可变责本": "可变资本",
+    "固定责本": "固定资本",
+    "流动责本": "流动资本",
+    "责本": "资本",
+
+    "雇仰": "雇佣",
+    "剩余劳功": "剩余劳动",
+    "劳功": "劳动",
+    "劳功力": "劳动力",
+
+    "商品拜物救": "商品拜物教",
+    "拜物救": "拜物教",
+
+    "异化劳功": "异化劳动",
+    "意识彤态": "意识形态",
+    "上层建筑": "上层建筑",
+    "经济基砷": "经济基础",
+    "基砷": "基础",
+
+    "无产阶级专取": "无产阶级专政",
+    "专取": "专政",
+    "资产阶级专取": "资产阶级专政",
+
+    "唯勿主义": "唯物主义",
+    "唯心主义": "唯心主义",
+    "辩证唯物主义": "辩证唯物主义"
+  },
+
+  "pattern_fixes": [
+    {
+      "pattern": "&[a-z0-9]+",
+      "replacement": "",
+      "comment": "Tesseract garbled symbols"
+    },
+    {
+      "pattern": "——.*?(?:PDF|pdf).*?(?:页|page).*?——\\n?",
+      "replacement": "",
+      "comment": "Page markers from OCR scripts"
+    },
+    {
+      "pattern": "^\\s*\\d{1,3}\\s*$\\n?",
+      "replacement": "",
+      "comment": "Isolated page/line numbers"
+    },
+    {
+      "pattern": "(?<!\\n)第\\s+(\\w)",
+      "replacement": "\\n第\\1",
+      "comment": "Ensure chapter headers start on new line"
+    },
+    {
+      "pattern": "W\\u201c",
+      "replacement": "W'",
+      "comment": "Marx formula: W\" (smart quote) → W' (prime)"
+    },
+    {
+      "pattern": "G\\u201c",
+      "replacement": "G'",
+      "comment": "Marx formula: G\" → G'"
+    },
+    {
+      "pattern": "P\\u201c",
+      "replacement": "P'",
+      "comment": "Marx formula: P\" → P'"
+    },
+    {
+      "pattern": "W\\u201d",
+      "replacement": "W'",
+      "comment": "Marx formula: W\" → W'"
+    },
+    {
+      "pattern": "G\\u201d",
+      "replacement": "G'",
+      "comment": "Marx formula: G\" → G'"
+    }
+  ],
+
+  "quote_fixes": {
+    "\u201c": "'",
+    "\u201d": "'",
+    "\u2018": "'",
+    "\u2019": "'"
+  }
+}

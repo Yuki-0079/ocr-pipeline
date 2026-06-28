@@ -1,0 +1,43 @@
+{
+  "name": "General Chinese OCR Correction Dictionary",
+  "description": "Common Chinese OCR errors from Tesseract chi_sim+eng recognition",
+  "version": "1.0",
+
+  "char_fixes": {
+    "思格斯": "恩格斯",
+    "马克恩": "马克思",
+    "馬克思": "马克思",
+    "思克斯": "恩格斯",
+    "卖本": "资本",
+    "次本": "资本",
+    "姿本": "资本",
+    "次本家": "资本家",
+    "货布": "货币",
+    "货本": "资本"
+  },
+
+  "pattern_fixes": [
+    {
+      "pattern": "&[a-z0-9]+",
+      "replacement": "",
+      "comment": "Tesseract garbled symbols like &3, &al, &tt"
+    },
+    {
+      "pattern": "——.*?(?:PDF|pdf).*?(?:页|page).*?——\\n?",
+      "replacement": "",
+      "comment": "Page markers inserted by OCR scripts"
+    },
+    {
+      "pattern": "^\\s*\\d{1,3}\\s*$\\n?",
+      "replacement": "",
+      "comment": "Isolated page/line numbers on their own line"
+    }
+  ],
+
+  "quote_fixes": {
+    "\u201c": "'",
+    "\u201d": "'",
+    "\u2018": "'",
+    "\u2019": "'"
+  }
+}
